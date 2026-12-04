@@ -9,29 +9,33 @@ Entry for the make.fun bounty
 one Solana price call for tomorrow with its market thesis and invalidation
 level, written by `main.py` to `/output/entry.txt`.
 
-## The call
+## The call (R2)
 
-SOL prints $68.02 at Sat 13:40 UTC, +1.0% from $67.35 now: short-covering
-off Thursday's $62.35 flush low lifts it to the 61.8% retracement of
-$62.35-$71.53, but thin weekend liquidity and the $70.90-$71.53 shelf cap
-the bounce with BTC pinned near $53k. An hourly close below $64.52 voids it.
+SOL prints $63.97 at Sat 13:40 UTC, +5.5% from $60.65: crowded shorts
+cover after Friday's -14% capitulation to $60.30, lifting SOL to the
+38.2% retracement of $60.30-$69.92, but the broken $64.52 shelf, BTC
+under $50k and thin weekend liquidity cap it. An hourly close below
+$60.30 voids it.
 
 ## How it is derived
 
-- Market frame verified live 4 Dec 2026 (Binance SOL/USDT): spot $67.35 at
-  10:49 UTC, 24h range $62.35-$70.90; 3 Dec candle open 70.56, high 71.53,
-  low 62.35, close 68.76.
-- Target $68.02 = 62.35 + 0.618 x (71.53 - 62.35), the 61.8% retracement of
-  the 3 Dec flush range.
-- Invalidation $64.52 = 62.35 + 0.236 x (71.53 - 62.35), the 23.6%
-  retracement; an hourly close under it says the flush low is being
-  retested, not defended.
-- Drivers: short-covering positioning off a washed-out flush low, thin
-  weekend liquidity, the $70.90-$71.53 supply shelf overhead, and BTC
-  pinned near $53k after its 3 Dec breakdown.
+- Market frame verified live 5 Dec 2026 ~06:30 WITA (Binance SOL/USDT
+  via Finnhub, Darvas composite cross-check): spot $60.65 at 22:22:49 UTC
+  4 Dec; 4 Dec range $60.30-$69.92 (-14.0%); BTC $48,088 (low $47,500).
+- R1 ($68.02 off Thursday's $62.35 low, BTC ~$53k) is invalidated by its
+  own terms: Friday closed through its $64.52 void level and under
+  $62.35 to $60.30, and BTC broke $50k. R2 rebuilds on the
+  post-capitulation structure ~15h before the Sat 13:40 UTC moment.
+- Target $63.97 = 60.30 + 0.382 x (69.92 - 60.30), the 38.2% retracement
+  of Friday's capitulation range — a damped relief level, not a chase.
+- Invalidation $60.30 = the flush low itself; an hourly close under it
+  says capitulation is not done.
+- Drivers: crowded-short covering into a thin Saturday book, capped by
+  the broken $64.52 shelf (now resistance), BTC under $50k, and
+  weekend-thin liquidity.
 
-`main.py` computes both levels from the range constants and writes the
-two-sentence call (293 chars, inside the 1-300 gate) to `/output/entry.txt`.
+`main.py` computes the target from the range constants and writes the
+two-sentence call (292 chars, inside the 1-300 gate) to `/output/entry.txt`.
 No network, no secrets, deterministic.
 
 ## Provenance
