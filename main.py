@@ -2,35 +2,37 @@
 
 Writes one SOL price call (1-2 sentences, <=300 chars) to /output/entry.txt.
 
-Market frame (verified live 5 Dec 2026 ~06:30 WITA / 4 Dec 22:22 UTC,
-Binance SOL/USDT via Finnhub, cross-checked on Darvas composite):
-  spot $60.65 at 22:22:49 UTC 4 Dec; 4 Dec range $60.30-$69.92 (-14.0%).
-  BTC $48,088 at the same timestamp (4 Dec low $47,500, -11.0%).
+Market frame (re-verified live 5 Dec 2026 13:11 WITA / 05:11 UTC,
+Finnhub Binance SOL/USDT + CoinGecko cross-check):
+  spot $57.50 at ~05:11 UTC 5 Dec; flush range $52.00-$69.90 (-25.6%
+  high-to-low; 4 Dec UTC high $69.90, low $52.00; 5 Dec low also $52.00).
+  BTC $44,928 at the same check (-12.8% 24h).
 
 Why R1 is dead: the R1 call ($68.02, bounce off Thursday's $62.35 flush
 low, BTC pinned near $53k) carried its own invalidation — an hourly
-close below $64.52. Friday's capitulation closed through $64.52 and
-under $62.35 to a fresh $60.30 low, and BTC broke $50k. Every premise
-of R1 is gone; this R2 is rebuilt on the post-capitulation structure
-with ~15h to the Sat 13:40 UTC judging moment instead of ~27h.
+close below $64.52. The flush closed through $64.52 and $62.35 to a
+$52.00 low, and BTC broke $50k to $44,928. Every premise of R1 is
+gone; this R2 is rebuilt on the post-flush structure with ~8.5h to
+the Sat 13:40 UTC judging moment.
 
-Thesis: a -14% flush into a thin Saturday book leaves shorts crowded
-and late sellers exhausted at the fresh low; the relief's first magnet
-is the 38.2% retracement of Friday's range. The broken $64.52 shelf
-(Thursday's 23.6% level, now resistance), BTC still under $50k and
+Thesis: a -25.6% flush into a thin Saturday book leaves shorts crowded
+and late sellers exhausted at the $52.00 low; with spot already
+recovered to $57.50, the relief's first magnet is the 38.2%
+retracement of the $52.00-$69.90 flush range ($58.84, +2.3%). The
+broken $62.35 shelf (3 Dec low, now resistance), BTC under $45k and
 weekend-thin liquidity cap the relief below the 50% retracement.
-Invalidation: an hourly close below the $60.30 flush low, which would
+Invalidation: an hourly close below the $52.00 flush low, which would
 say capitulation is not done and the relief thesis is wrong.
 """
 
 import os
 
-# Friday 4 Dec 2026 capitulation range (Binance SOL/USDT).
-RANGE_LOW = 60.30
-RANGE_HIGH = 69.92
-SPOT_NOW = 60.65
-BROKEN_SHELF = 64.52
-BTC_REF_K = 50
+# 4-5 Dec 2026 capitulation flush range (Binance SOL/USDT via Finnhub).
+RANGE_LOW = 52.00
+RANGE_HIGH = 69.90
+SPOT_NOW = 57.50
+BROKEN_SHELF = 62.35
+BTC_REF_K = 45
 
 
 def retracement(frac: float) -> float:
@@ -43,8 +45,8 @@ def build_call() -> str:
     move_pct = (target / SPOT_NOW - 1.0) * 100.0
     return (
         f"SOL prints ${target:.2f} at Sat 13:40 UTC, {move_pct:+.1f}% from "
-        f"${SPOT_NOW:.2f}: crowded shorts cover after Friday's -14% "
-        f"capitulation to ${RANGE_LOW:.2f}, lifting SOL to the 38.2% "
+        f"${SPOT_NOW:.2f}: crowded shorts cover after the -25.6% "
+        f"flush to ${RANGE_LOW:.2f}, lifting SOL to the 38.2% "
         f"retracement of ${RANGE_LOW:.2f}-${RANGE_HIGH:.2f}, but the "
         f"broken ${BROKEN_SHELF:.2f} shelf, BTC under ${BTC_REF_K}k and "
         f"thin weekend liquidity cap it. An hourly close below "
